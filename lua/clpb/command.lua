@@ -18,7 +18,7 @@ end
 
 local function clear_highlight(bufnr)
   vim.api.nvim_buf_clear_namespace(bufnr, ns, 0, -1)
-  vim.api.nvim_clear_autocmds({ group = group, buffer = bufnr })
+  vim.api.nvim_clear_autocmds({ group = group, buf = bufnr })
 end
 
 local function set_highlight(bufnr)
@@ -36,7 +36,7 @@ local function set_highlight(bufnr)
   local pasted_cursor = vim.api.nvim_win_get_cursor(0)
   vim.api.nvim_create_autocmd("CursorMoved", {
     group = group,
-    buffer = bufnr,
+    buf = bufnr,
     callback = function()
       if vim.deep_equal(vim.api.nvim_win_get_cursor(0), pasted_cursor) then
         return
@@ -46,7 +46,7 @@ local function set_highlight(bufnr)
   })
   vim.api.nvim_create_autocmd({ "BufLeave", "WinLeave" }, {
     group = group,
-    buffer = bufnr,
+    buf = bufnr,
     callback = function()
       clear_highlight(bufnr)
     end,

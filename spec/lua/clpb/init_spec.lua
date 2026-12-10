@@ -81,7 +81,7 @@ describe("clpb.on_pasted()", function()
     clpb.on_pasted()
 
     vim.cmd("normal! 0")
-    vim.api.nvim_exec_autocmds("CursorMoved", { buffer = 0 })
+    vim.api.nvim_exec_autocmds("CursorMoved", { buf = 0 })
 
     assert.same({}, helper.marks(0))
   end)
@@ -91,7 +91,7 @@ describe("clpb.on_pasted()", function()
     helper.put({ "hello" })
     clpb.on_pasted()
 
-    vim.api.nvim_exec_autocmds("CursorMoved", { buffer = 0 })
+    vim.api.nvim_exec_autocmds("CursorMoved", { buf = 0 })
 
     assert.equal(1, #helper.marks(0))
   end)
@@ -133,7 +133,7 @@ describe("clpb.on_pasted()", function()
     clpb.on_pasted()
     vim.cmd("noautocmd buffer " .. bufnr)
     vim.cmd("normal! 0")
-    vim.api.nvim_exec_autocmds("CursorMoved", { buffer = bufnr })
+    vim.api.nvim_exec_autocmds("CursorMoved", { buf = bufnr })
 
     assert.same({}, helper.marks(bufnr))
   end)
